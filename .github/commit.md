@@ -15,12 +15,10 @@ Provide a simple standard so Copilot produces commit messages that make the repo
 
 ## Suggested Format
 
-```
 <type>: <short summary of the change>
 
 Optional context explaining the motivation, impact, or relevant details.
 Use short lists if multiple related changes were made.
-```
 
 ## Recommended Types
 
@@ -33,12 +31,10 @@ Use short lists if multiple related changes were made.
 
 ## Example
 
-```
 feat: add token-based login support
 
 Implements a token-based authentication flow to allow passwordless access
 for automated clients. Includes validation logic and tests.
-```
 
 ## Notes for Copilot
 
