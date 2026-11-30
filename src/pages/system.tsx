@@ -16,17 +16,17 @@ import {
   Title,
 } from "@mantine/core";
 import {
-  IconAlertTriangle,
-  IconArrowsLeftRight,
-  IconAtom,
-  IconBrandChrome,
-  IconBrandNodejs,
-  IconCpu,
-  IconDatabase,
-  IconDeviceDesktopAnalytics,
-  IconEngine,
-  IconHourglass,
-} from "@tabler/icons-react";
+  ArrowsLeftRightIcon,
+  AtomIcon,
+  CpuIcon,
+  DatabaseIcon,
+  GearSixIcon,
+  GoogleChromeLogoIcon,
+  HexagonIcon,
+  HourglassIcon,
+  MonitorIcon,
+  WarningIcon,
+} from "@phosphor-icons/react";
 import { CSSProperties, useEffect, useState } from "react";
 import { useCountUp } from "./../hooks/useCountUp";
 import type { SystemInfo, SystemMetrics } from "./../types/ipc";
@@ -100,25 +100,25 @@ export function SystemPage() {
   const versions = info
     ? [
         {
-          icon: IconAtom,
+          icon: AtomIcon,
           color: "teal",
           label: "Electron",
           value: info.electronVersion,
         },
         {
-          icon: IconBrandChrome,
+          icon: GoogleChromeLogoIcon,
           color: "blue",
           label: "Chromium",
           value: info.chromeVersion,
         },
         {
-          icon: IconBrandNodejs,
+          icon: HexagonIcon,
           color: "green",
           label: "Node.js",
           value: info.nodeVersion,
         },
         {
-          icon: IconEngine,
+          icon: GearSixIcon,
           color: "orange",
           label: "V8",
           value: info.v8Version,
@@ -129,7 +129,7 @@ export function SystemPage() {
   return (
     <Container size="lg" py="xl">
       <Group mb="xl">
-        <IconDeviceDesktopAnalytics size={32} />
+        <MonitorIcon size={32} />
         <Title order={1}>System monitor</Title>
         {isElectron && (
           <Badge
@@ -149,7 +149,7 @@ export function SystemPage() {
 
       {!isElectron && (
         <Alert
-          icon={<IconAlertTriangle size={18} />}
+          icon={<WarningIcon size={18} />}
           title="Electron bridge not found"
           color="yellow"
           radius="md"
@@ -180,7 +180,7 @@ export function SystemPage() {
                     size="xl"
                     radius="md"
                   >
-                    <item.icon size={26} stroke={1.5} />
+                    <item.icon size={26} weight="light" />
                   </ThemeIcon>
                   <div>
                     <Text size="md" c="dimmed" fw={700} tt="uppercase">
@@ -208,7 +208,7 @@ export function SystemPage() {
                 h="100%"
               >
                 <Group mb="lg">
-                  <IconDatabase size={20} />
+                  <DatabaseIcon size={20} />
                   <Title order={4}>Live metrics</Title>
                 </Group>
 
@@ -252,7 +252,7 @@ export function SystemPage() {
                         {metrics ? formatUptime(metrics.appUptimeSec) : "…"}
                       </Text>
                       <Text size="xs" c="dimmed">
-                        <IconHourglass
+                        <HourglassIcon
                           size={12}
                           style={{ verticalAlign: "middle" }}
                         />{" "}
@@ -287,7 +287,7 @@ export function SystemPage() {
                 h="100%"
               >
                 <Group mb="md">
-                  <IconCpu size={20} />
+                  <CpuIcon size={20} />
                   <Title order={4}>App CPU usage</Title>
                 </Group>
 
@@ -337,7 +337,7 @@ export function SystemPage() {
                 h="100%"
               >
                 <Group mb="md">
-                  <IconArrowsLeftRight size={20} />
+                  <ArrowsLeftRightIcon size={20} />
                   <Title order={4}>IPC round-trip</Title>
                 </Group>
 

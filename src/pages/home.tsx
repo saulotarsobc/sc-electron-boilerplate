@@ -11,20 +11,20 @@ import {
   Title,
 } from "@mantine/core";
 import {
-  IconAtom,
-  IconBolt,
-  IconBrandMantine,
-  IconBrandReact,
-  IconBrandTypescript,
-  IconDeviceDesktop,
-  IconLayoutDashboard,
-  IconMoon,
-  IconPlugConnected,
-  IconRocket,
-  IconRoute,
-  IconSparkles,
-  IconTerminal2,
-} from "@tabler/icons-react";
+  AtomIcon,
+  CodeIcon,
+  FileTsIcon,
+  LightningIcon,
+  MonitorIcon,
+  MoonIcon,
+  PaintBrushIcon,
+  PathIcon,
+  PlugIcon,
+  RocketLaunchIcon,
+  SparkleIcon,
+  SquaresFourIcon,
+  TerminalIcon,
+} from "@phosphor-icons/react";
 import { CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import pkg from "../../package.json";
@@ -34,7 +34,7 @@ const version = (range: string) => range.replace(/^[\^~]/, "v");
 
 const stack = [
   {
-    icon: IconAtom,
+    icon: AtomIcon,
     name: "Electron",
     color: "teal",
     version: version(pkg.devDependencies.electron),
@@ -42,7 +42,7 @@ const stack = [
       "Native desktop shell: file system, menus, tray and typed IPC with web tech.",
   },
   {
-    icon: IconBrandReact,
+    icon: CodeIcon,
     name: "React",
     color: "cyan",
     version: version(pkg.dependencies.react),
@@ -50,7 +50,7 @@ const stack = [
       "Declarative UI with the latest concurrent features and hooks.",
   },
   {
-    icon: IconBolt,
+    icon: LightningIcon,
     name: "Vite",
     color: "yellow",
     version: version(pkg.devDependencies.vite),
@@ -58,7 +58,7 @@ const stack = [
       "Instant dev server with hot module replacement measured in milliseconds.",
   },
   {
-    icon: IconBrandMantine,
+    icon: PaintBrushIcon,
     name: "Mantine",
     color: "blue",
     version: version(pkg.dependencies["@mantine/core"]),
@@ -69,37 +69,37 @@ const stack = [
 
 const features = [
   {
-    icon: IconPlugConnected,
+    icon: PlugIcon,
     color: "teal",
     title: "Typed IPC bridge",
     description: "contextBridge + shared types between main and renderer.",
   },
   {
-    icon: IconBrandTypescript,
+    icon: FileTsIcon,
     color: "blue",
     title: "Strict TypeScript",
     description: "Strict mode everywhere, backend included.",
   },
   {
-    icon: IconMoon,
+    icon: MoonIcon,
     color: "grape",
     title: "Dark mode built-in",
     description: "Animated color scheme toggle, persisted by Mantine.",
   },
   {
-    icon: IconRoute,
+    icon: PathIcon,
     color: "orange",
     title: "Routing ready",
     description: "React Router with a responsive AppShell layout.",
   },
   {
-    icon: IconSparkles,
+    icon: SparkleIcon,
     color: "pink",
     title: "Animations everywhere",
     description: "CSS keyframes, Mantine transitions and count-up stats.",
   },
   {
-    icon: IconDeviceDesktop,
+    icon: MonitorIcon,
     color: "cyan",
     title: "Cross-platform builds",
     description: "electron-builder targets Windows, macOS and Linux.",
@@ -124,7 +124,7 @@ export function HomePage() {
               size={54}
               radius="md"
             >
-              <tech.icon size={32} stroke={1.5} />
+              <tech.icon size={32} weight="light" />
             </ThemeIcon>
           ))}
         </Group>
@@ -170,7 +170,7 @@ export function HomePage() {
           <Button
             size="md"
             variant="gradient"
-            leftSection={<IconLayoutDashboard size={18} />}
+            leftSection={<SquaresFourIcon size={18} />}
             onClick={() => navigate("/dashboard")}
           >
             Live dashboard
@@ -178,7 +178,7 @@ export function HomePage() {
           <Button
             size="md"
             variant="default"
-            leftSection={<IconSparkles size={18} />}
+            leftSection={<SparkleIcon size={18} />}
             onClick={() => navigate("/showcase")}
           >
             Component showcase
@@ -186,7 +186,7 @@ export function HomePage() {
           <Button
             size="md"
             variant="subtle"
-            leftSection={<IconTerminal2 size={18} />}
+            leftSection={<TerminalIcon size={18} />}
             onClick={() => navigate("/system")}
           >
             System monitor
@@ -213,7 +213,7 @@ export function HomePage() {
           >
             <Group justify="space-between" mb="sm">
               <ThemeIcon variant="light" color={tech.color} size="lg">
-                <tech.icon size={22} stroke={1.5} />
+                <tech.icon size={22} weight="light" />
               </ThemeIcon>
               <Badge variant="light" color={tech.color}>
                 {tech.version}
@@ -241,7 +241,7 @@ export function HomePage() {
       >
         <Group mb="lg">
           <ThemeIcon variant="gradient" size="lg" radius="md">
-            <IconRocket size={22} stroke={1.5} />
+            <RocketLaunchIcon size={22} weight="light" />
           </ThemeIcon>
           <Title order={3}>Everything wired up</Title>
         </Group>
@@ -250,7 +250,7 @@ export function HomePage() {
           {features.map((feature) => (
             <Group key={feature.title} align="flex-start" wrap="nowrap">
               <ThemeIcon variant="light" color={feature.color} size="md">
-                <feature.icon size={18} stroke={1.5} />
+                <feature.icon size={18} weight="light" />
               </ThemeIcon>
               <Stack gap={2}>
                 <Text fw={600} size="sm">

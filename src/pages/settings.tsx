@@ -13,12 +13,12 @@ import {
   useMantineColorScheme,
 } from "@mantine/core";
 import {
-  IconBell,
-  IconDownload,
-  IconPalette,
-  IconSettings,
-  IconShield,
-} from "@tabler/icons-react";
+  BellIcon,
+  DownloadSimpleIcon,
+  GearIcon,
+  PaletteIcon,
+  ShieldIcon,
+} from "@phosphor-icons/react";
 
 export function SettingsPage() {
   const { setColorScheme } = useMantineColorScheme();
@@ -27,7 +27,7 @@ export function SettingsPage() {
   return (
     <Container size="md" py="xl">
       <Group mb="xl">
-        <IconSettings size={32} />
+        <GearIcon size={32} />
         <Title order={1}>Settings</Title>
       </Group>
 
@@ -39,7 +39,7 @@ export function SettingsPage() {
         {/* Appearance Settings */}
         <Card shadow="sm" padding="lg" radius="md" withBorder>
           <Group mb="md">
-            <IconPalette size={20} />
+            <PaletteIcon size={20} />
             <Title order={4}>Appearance</Title>
           </Group>
           <Stack gap="md">
@@ -78,7 +78,7 @@ export function SettingsPage() {
         {/* Notifications */}
         <Card shadow="sm" padding="lg" radius="md" withBorder>
           <Group mb="md">
-            <IconBell size={20} />
+            <BellIcon size={20} />
             <Title order={4}>Notifications</Title>
           </Group>
           <Stack gap="md">
@@ -115,7 +115,7 @@ export function SettingsPage() {
         {/* Privacy & Security */}
         <Card shadow="sm" padding="lg" radius="md" withBorder>
           <Group mb="md">
-            <IconShield size={20} />
+            <ShieldIcon size={20} />
             <Title order={4}>Privacy & Security</Title>
           </Group>
           <Stack gap="md">
@@ -145,7 +145,7 @@ export function SettingsPage() {
         {/* Data & Storage */}
         <Card shadow="sm" padding="lg" radius="md" withBorder>
           <Group mb="md">
-            <IconDownload size={20} />
+            <DownloadSimpleIcon size={20} />
             <Title order={4}>Data & Storage</Title>
           </Group>
           <Stack gap="md">

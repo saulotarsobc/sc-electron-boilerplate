@@ -23,14 +23,14 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
-  IconBolt,
-  IconCursorText,
-  IconHandFinger,
-  IconRefresh,
-  IconRocket,
-  IconSparkles,
-  IconWand,
-} from "@tabler/icons-react";
+  ArrowsClockwiseIcon,
+  CursorTextIcon,
+  HandPointingIcon,
+  LightningIcon,
+  MagicWandIcon,
+  RocketLaunchIcon,
+  SparkleIcon,
+} from "@phosphor-icons/react";
 import { CSSProperties, useRef, useState } from "react";
 import classes from "./showcase.module.css";
 
@@ -53,7 +53,7 @@ function TransitionPlayground() {
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder>
       <Group mb="md">
-        <IconWand size={20} />
+        <MagicWandIcon size={20} />
         <Title order={4}>Transition playground</Title>
       </Group>
 
@@ -109,7 +109,7 @@ function TransitionPlayground() {
               >
                 <Group>
                   <ThemeIcon variant="gradient" size="xl" radius="md">
-                    <IconSparkles size={26} />
+                    <SparkleIcon size={26} />
                   </ThemeIcon>
                   <div>
                     <Text fw={700}>Hello there!</Text>
@@ -141,13 +141,13 @@ function SkeletonDemo() {
     <Card shadow="sm" padding="lg" radius="md" withBorder h="100%">
       <Group justify="space-between" mb="md">
         <Group>
-          <IconCursorText size={20} />
+          <CursorTextIcon size={20} />
           <Title order={4}>Skeleton loading</Title>
         </Group>
         <Button
           size="xs"
           variant="light"
-          leftSection={<IconRefresh size={14} />}
+          leftSection={<ArrowsClockwiseIcon size={14} />}
           onClick={reload}
         >
           Reload
@@ -202,7 +202,7 @@ function LoadersDemo() {
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder h="100%">
       <Group mb="md">
-        <IconBolt size={20} />
+        <LightningIcon size={20} />
         <Title order={4}>Loaders & buttons</Title>
       </Group>
 
@@ -258,7 +258,7 @@ function HoverCardsDemo() {
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder>
       <Group mb="md">
-        <IconHandFinger size={20} />
+        <HandPointingIcon size={20} />
         <Title order={4}>Hover effects — try me</Title>
       </Group>
 
@@ -291,7 +291,7 @@ function ModalDemo() {
     <Card shadow="sm" padding="lg" radius="md" withBorder>
       <Group justify="space-between">
         <Group>
-          <IconRocket size={20} />
+          <RocketLaunchIcon size={20} />
           <div>
             <Title order={4}>Animated modal</Title>
             <Text size="sm" c="dimmed">
@@ -330,7 +330,7 @@ export function ShowcasePage() {
   return (
     <Container size="lg" py="xl">
       <Group mb="xl">
-        <IconSparkles size={32} />
+        <SparkleIcon size={32} />
         <Title order={1}>Showcase</Title>
       </Group>
 

@@ -7,7 +7,11 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { IconDownload, IconHeart, IconPhoto } from "@tabler/icons-react";
+import {
+  DownloadSimpleIcon,
+  HeartIcon,
+  ImageIcon,
+} from "@phosphor-icons/react";
 import { CSSProperties } from "react";
 
 const mockImages = [
@@ -23,7 +27,7 @@ export function GalleryPage() {
   return (
     <Container size="lg" py="xl">
       <Group mb="xl">
-        <IconPhoto size={32} />
+        <ImageIcon size={32} />
         <Title order={1}>Gallery</Title>
       </Group>
 
@@ -51,7 +55,7 @@ export function GalleryPage() {
                 justifyContent: "center",
               }}
             >
-              <IconPhoto size={64} color="white" opacity={0.7} />
+              <ImageIcon size={64} color="white" opacity={0.7} />
             </Card.Section>
 
             <Group justify="space-between" mt="md" mb="xs">
@@ -63,12 +67,12 @@ export function GalleryPage() {
 
             <Group justify="space-between">
               <Group gap="xs">
-                <IconDownload size={16} />
+                <DownloadSimpleIcon size={16} />
                 <Text size="sm" c="dimmed">
                   {image.downloads} downloads
                 </Text>
               </Group>
-              <IconHeart size={16} color="var(--mantine-color-red-6)" />
+              <HeartIcon size={16} color="var(--mantine-color-red-6)" />
             </Group>
           </Card>
         ))}

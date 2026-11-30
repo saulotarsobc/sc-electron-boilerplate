@@ -3,7 +3,7 @@ import {
   useComputedColorScheme,
   useMantineColorScheme,
 } from "@mantine/core";
-import { IconMoon, IconSun } from "@tabler/icons-react";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 import classes from "./ColorSchemeToggle.module.css";
 
 export function CustomThemeSwitch({
@@ -20,8 +20,8 @@ export function CustomThemeSwitch({
       onChange={(event) => onChange(event.currentTarget.checked)}
       size="md"
       withThumbIndicator={false}
-      onLabel={<IconMoon size={18} aria-hidden="true" />}
-      offLabel={<IconSun size={16} aria-hidden="true" />}
+      onLabel={<MoonIcon size={18} aria-hidden="true" />}
+      offLabel={<SunIcon size={16} aria-hidden="true" />}
       classNames={{ track: classes.track, thumb: classes.thumb }}
       vars={() => ({ root: { "--switch-width": "50px" } })}
     />

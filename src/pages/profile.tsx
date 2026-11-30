@@ -11,18 +11,18 @@ import {
   Title,
 } from "@mantine/core";
 import {
-  IconEdit,
-  IconMail,
-  IconMapPin,
-  IconPhone,
-  IconUser,
-} from "@tabler/icons-react";
+  EnvelopeSimpleIcon,
+  MapPinIcon,
+  PencilSimpleIcon,
+  PhoneIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 
 export function ProfilePage() {
   return (
     <Container size="md" py="xl">
       <Group mb="xl">
-        <IconUser size={32} />
+        <UserIcon size={32} />
         <Title order={1}>Profile</Title>
       </Group>
 
@@ -51,7 +51,11 @@ export function ProfilePage() {
               </Badge>
             </Card.Section>
 
-            <Button fullWidth mt="md" leftSection={<IconEdit size={16} />}>
+            <Button
+              fullWidth
+              mt="md"
+              leftSection={<PencilSimpleIcon size={16} />}
+            >
               Edit Profile
             </Button>
           </Card>
@@ -65,7 +69,10 @@ export function ProfilePage() {
               </Title>
               <Stack gap="sm">
                 <Group>
-                  <IconMail size={20} color="var(--mantine-color-blue-6)" />
+                  <EnvelopeSimpleIcon
+                    size={20}
+                    color="var(--mantine-color-blue-6)"
+                  />
                   <div>
                     <Text size="sm" c="dimmed">
                       Email
@@ -74,7 +81,7 @@ export function ProfilePage() {
                   </div>
                 </Group>
                 <Group>
-                  <IconPhone size={20} color="var(--mantine-color-green-6)" />
+                  <PhoneIcon size={20} color="var(--mantine-color-green-6)" />
                   <div>
                     <Text size="sm" c="dimmed">
                       Phone
@@ -83,7 +90,7 @@ export function ProfilePage() {
                   </div>
                 </Group>
                 <Group>
-                  <IconMapPin size={20} color="var(--mantine-color-red-6)" />
+                  <MapPinIcon size={20} color="var(--mantine-color-red-6)" />
                   <div>
                     <Text size="sm" c="dimmed">
                       Location
