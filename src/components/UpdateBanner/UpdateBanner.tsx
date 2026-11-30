@@ -1,5 +1,5 @@
 import { Button, Group, Progress, Text } from "@mantine/core";
-import { IconDownload, IconRefreshAlert } from "@tabler/icons-react";
+import { ClockClockwiseIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 import type { UpdateStatus } from "../../types/update";
 
 interface UpdateBannerProps {
@@ -16,7 +16,7 @@ export function UpdateBanner({ status }: UpdateBannerProps) {
     <Group h="100%" px="md" gap="sm" wrap="nowrap">
       {status.state === "available" && (
         <>
-          <IconDownload size={18} stroke={1.5} />
+          <DownloadSimpleIcon size={18} weight="light" />
           <Text size="sm">
             New version {status.version} found, downloading…
           </Text>
@@ -25,7 +25,7 @@ export function UpdateBanner({ status }: UpdateBannerProps) {
 
       {status.state === "downloading" && (
         <>
-          <IconDownload size={18} stroke={1.5} />
+          <DownloadSimpleIcon size={18} weight="light" />
           <Text size="sm">
             Downloading update… {Math.round(status.percent)}%
           </Text>
@@ -40,7 +40,7 @@ export function UpdateBanner({ status }: UpdateBannerProps) {
 
       {status.state === "downloaded" && (
         <>
-          <IconRefreshAlert size={18} stroke={1.5} />
+          <ClockClockwiseIcon size={18} weight="light" />
           <Text size="sm">Version {status.version} is ready to install.</Text>
           <Button
             size="xs"

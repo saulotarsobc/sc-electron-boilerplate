@@ -13,17 +13,17 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
-  IconBrandGithub,
-  IconDeviceDesktopAnalytics,
-  IconHome,
-  IconLayoutDashboard,
-  IconMessageCircle,
-  IconPhoto,
-  IconSearch,
-  IconSettings,
-  IconSparkles,
-  IconUser,
-} from "@tabler/icons-react";
+  ChatCircleIcon,
+  GearIcon,
+  GithubLogoIcon,
+  HouseIcon,
+  ImageIcon,
+  MagnifyingGlassIcon,
+  MonitorIcon,
+  SparkleIcon,
+  SquaresFourIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 import { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ColorSchemeToggle } from "../../components/ColorSchemeToggle/ColorSchemeToggle";
@@ -38,20 +38,20 @@ const navigationSections = [
   {
     title: "Overview",
     links: [
-      { icon: IconHome, label: "Home", path: "/" },
-      { icon: IconLayoutDashboard, label: "Dashboard", path: "/dashboard" },
-      { icon: IconSparkles, label: "Showcase", path: "/showcase" },
-      { icon: IconDeviceDesktopAnalytics, label: "System", path: "/system" },
+      { icon: HouseIcon, label: "Home", path: "/" },
+      { icon: SquaresFourIcon, label: "Dashboard", path: "/dashboard" },
+      { icon: SparkleIcon, label: "Showcase", path: "/showcase" },
+      { icon: MonitorIcon, label: "System", path: "/system" },
     ],
   },
   {
     title: "App examples",
     links: [
-      { icon: IconPhoto, label: "Gallery", path: "/gallery" },
-      { icon: IconMessageCircle, label: "Messages", path: "/messages" },
-      { icon: IconSearch, label: "Search", path: "/search" },
-      { icon: IconUser, label: "Profile", path: "/profile" },
-      { icon: IconSettings, label: "Settings", path: "/settings" },
+      { icon: ImageIcon, label: "Gallery", path: "/gallery" },
+      { icon: ChatCircleIcon, label: "Messages", path: "/messages" },
+      { icon: MagnifyingGlassIcon, label: "Search", path: "/search" },
+      { icon: UserIcon, label: "Profile", path: "/profile" },
+      { icon: GearIcon, label: "Settings", path: "/settings" },
     ],
   },
 ];
@@ -96,7 +96,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               href="https://github.com/saulotarsobc"
               target="_blank"
             >
-              <IconBrandGithub size={20} />
+              <GithubLogoIcon size={20} />
             </ActionIcon>
           </Group>
         </Group>
@@ -116,7 +116,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     key={link.path}
                     href="#"
                     label={link.label}
-                    leftSection={<link.icon size={20} stroke={1.5} />}
+                    leftSection={<link.icon size={20} weight="light" />}
                     active={location.pathname === link.path}
                     onClick={(event) => {
                       event.preventDefault();

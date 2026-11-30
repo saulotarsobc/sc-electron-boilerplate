@@ -10,11 +10,11 @@ import {
   Title,
 } from "@mantine/core";
 import {
-  IconMessageCircle,
-  IconPhone,
-  IconSend,
-  IconVideo,
-} from "@tabler/icons-react";
+  ChatCircleIcon,
+  PaperPlaneTiltIcon,
+  PhoneIcon,
+  VideoCameraIcon,
+} from "@phosphor-icons/react";
 import { CSSProperties } from "react";
 
 const mockMessages = [
@@ -60,7 +60,7 @@ export function MessagesPage() {
   return (
     <Container size="md" py="xl">
       <Group mb="xl">
-        <IconMessageCircle size={32} />
+        <ChatCircleIcon size={32} />
         <Title order={1}>Messages</Title>
       </Group>
 
@@ -122,21 +122,21 @@ export function MessagesPage() {
                   variant="light"
                   color="blue"
                 >
-                  <IconPhone size={16} />
+                  <PhoneIcon size={16} />
                 </ActionIcon>
                 <ActionIcon
                   aria-label={`Video call ${message.name}`}
                   variant="light"
                   color="green"
                 >
-                  <IconVideo size={16} />
+                  <VideoCameraIcon size={16} />
                 </ActionIcon>
                 <ActionIcon
                   aria-label={`Message ${message.name}`}
                   variant="light"
                   color="gray"
                 >
-                  <IconSend size={16} />
+                  <PaperPlaneTiltIcon size={16} />
                 </ActionIcon>
               </Group>
             </Group>

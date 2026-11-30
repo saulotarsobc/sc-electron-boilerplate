@@ -10,10 +10,10 @@ import {
   Title,
 } from "@mantine/core";
 import {
-  IconFilter,
-  IconSearch,
-  IconSortDescending,
-} from "@tabler/icons-react";
+  FunnelIcon,
+  MagnifyingGlassIcon,
+  SortDescendingIcon,
+} from "@phosphor-icons/react";
 import { useState } from "react";
 
 const mockResults = [
@@ -62,7 +62,7 @@ export function SearchPage() {
   return (
     <Container size="md" py="xl">
       <Group mb="xl">
-        <IconSearch size={32} />
+        <MagnifyingGlassIcon size={32} />
         <Title order={1}>Search</Title>
       </Group>
 
@@ -76,15 +76,15 @@ export function SearchPage() {
           placeholder="Search for anything..."
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.currentTarget.value)}
-          leftSection={<IconSearch size={16} />}
+          leftSection={<MagnifyingGlassIcon size={16} />}
           style={{ flex: 1 }}
           size="md"
         />
         <ActionIcon aria-label="Filter results" size="lg" variant="light">
-          <IconFilter size={20} />
+          <FunnelIcon size={20} />
         </ActionIcon>
         <ActionIcon aria-label="Sort results" size="lg" variant="light">
-          <IconSortDescending size={20} />
+          <SortDescendingIcon size={20} />
         </ActionIcon>
       </Group>
 

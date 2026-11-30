@@ -16,20 +16,21 @@ import {
   Tooltip,
 } from "@mantine/core";
 import {
-  IconBug,
-  IconChartBar,
-  IconCircleCheck,
-  IconCurrencyDollar,
-  IconDownload,
-  IconGitBranch,
-  IconLayoutDashboard,
-  IconMoodSmile,
-  IconPackage,
-  IconRefresh,
-  IconTrendingDown,
-  IconTrendingUp,
-  IconUsers,
-} from "@tabler/icons-react";
+  ArrowsClockwiseIcon,
+  BugIcon,
+  ChartBarIcon,
+  CheckCircleIcon,
+  CurrencyDollarIcon,
+  DownloadSimpleIcon,
+  GitBranchIcon,
+  PackageIcon,
+  SmileyIcon,
+  SquaresFourIcon,
+  TrendDownIcon,
+  TrendUpIcon,
+  UsersIcon,
+  type Icon,
+} from "@phosphor-icons/react";
 import { CSSProperties, useState } from "react";
 import { useCountUp } from "../hooks/useCountUp";
 import classes from "./dashboard.module.css";
@@ -69,7 +70,7 @@ const randomStats = () => ({
 });
 
 interface StatCardProps {
-  icon: typeof IconUsers;
+  icon: Icon;
   color: string;
   label: string;
   value: number;
@@ -90,7 +91,7 @@ function StatCard({
   stagger,
 }: StatCardProps) {
   const animated = useCountUp(value);
-  const DiffIcon = diff >= 0 ? IconTrendingUp : IconTrendingDown;
+  const DiffIcon = diff >= 0 ? TrendUpIcon : TrendDownIcon;
 
   return (
     <Card
@@ -106,7 +107,7 @@ function StatCard({
           {label}
         </Text>
         <ThemeIcon variant="light" color={color} size="md" radius="md">
-          <Icon size={18} stroke={1.5} />
+          <Icon size={18} weight="light" />
         </ThemeIcon>
       </Group>
 
@@ -146,7 +147,7 @@ export function DashboardPage() {
     <Container size="lg" py="xl">
       <Group justify="space-between" mb="xl">
         <Group>
-          <IconLayoutDashboard size={32} />
+          <SquaresFourIcon size={32} />
           <Title order={1}>Dashboard</Title>
           <Badge
             variant="outline"
@@ -158,7 +159,7 @@ export function DashboardPage() {
         </Group>
 
         <Button
-          leftSection={<IconRefresh size={16} />}
+          leftSection={<ArrowsClockwiseIcon size={16} />}
           variant="light"
           onClick={() => setStats(randomStats())}
         >
@@ -177,7 +178,7 @@ export function DashboardPage() {
       {/* Animated stat cards */}
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="lg" mb="lg">
         <StatCard
-          icon={IconCurrencyDollar}
+          icon={CurrencyDollarIcon}
           color="teal"
           label="Revenue"
           value={stats.revenue}
@@ -186,7 +187,7 @@ export function DashboardPage() {
           stagger={0}
         />
         <StatCard
-          icon={IconUsers}
+          icon={UsersIcon}
           color="blue"
           label="Active users"
           value={stats.users}
@@ -194,7 +195,7 @@ export function DashboardPage() {
           stagger={1}
         />
         <StatCard
-          icon={IconDownload}
+          icon={DownloadSimpleIcon}
           color="grape"
           label="Downloads"
           value={stats.downloads}
@@ -202,7 +203,7 @@ export function DashboardPage() {
           stagger={2}
         />
         <StatCard
-          icon={IconMoodSmile}
+          icon={SmileyIcon}
           color="yellow"
           label="Satisfaction"
           value={stats.satisfaction}
@@ -225,7 +226,7 @@ export function DashboardPage() {
             h="100%"
           >
             <Group mb="md">
-              <IconChartBar size={20} />
+              <ChartBarIcon size={20} />
               <Title order={4}>Commits per month</Title>
             </Group>
 
@@ -348,7 +349,7 @@ export function DashboardPage() {
 
             <Timeline active={2} bulletSize={30} lineWidth={2}>
               <Timeline.Item
-                bullet={<IconGitBranch size={16} />}
+                bullet={<GitBranchIcon size={16} />}
                 title="New branch created"
               >
                 <Text size="sm" c="dimmed">
@@ -360,7 +361,7 @@ export function DashboardPage() {
               </Timeline.Item>
 
               <Timeline.Item
-                bullet={<IconCircleCheck size={16} />}
+                bullet={<CheckCircleIcon size={16} />}
                 title="CI pipeline passed"
               >
                 <Text size="sm" c="dimmed">
@@ -372,7 +373,7 @@ export function DashboardPage() {
               </Timeline.Item>
 
               <Timeline.Item
-                bullet={<IconPackage size={16} />}
+                bullet={<PackageIcon size={16} />}
                 title="Release v1.1.0 published"
                 lineVariant="dashed"
               >
@@ -385,7 +386,7 @@ export function DashboardPage() {
               </Timeline.Item>
 
               <Timeline.Item
-                bullet={<IconBug size={16} />}
+                bullet={<BugIcon size={16} />}
                 title="Bug reported"
               >
                 <Text size="sm" c="dimmed">
